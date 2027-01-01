@@ -1,0 +1,44 @@
+name: macOS verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify vendor integrity
+        run: python3 scripts/verify_vendor.py
+      - name: Test core
+        run: swift test
+      - name: Generate native project
+        run: |
+          set -euo pipefail
+          tool_dir="$(mktemp -d "$RUNNER_TEMP/xcodegen.XXXXXX")"
+          trap 'rm -rf "$tool_dir"' EXIT
+          curl --fail --location --silent --show-error --retry 2 \
+            --proto '=https' --proto-redir '=https' \
+            'https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip' \
+            --output "$tool_dir/xcodegen.zip"
+          # GitHub release asset 862487951; digest reviewed from upstream release metadata.
+          printf '%s  %s\n' '85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b' "$tool_dir/xcodegen.zip" | shasum -a 256 --check
+          ditto -x -k "$tool_dir/xcodegen.zip" "$tool_dir"
+          xcodegen="$tool_dir/xcodegen/bin/xcodegen"
+          "$xcodegen" --version | grep -Fx 'Version: 2.49.1'
+          "$xcodegen" generate
+      - name: Verify generated project security settings
+        run: python3 scripts/verify_signing.py settings
+      - name: Build host and extensions using project signing (ephemeral ad-hoc; never distributed)
+        run: xcodebuild -project PrintPeek.xcodeproj -scheme PrintPeek -configuration Release -derivedDataPath "$RUNNER_TEMP/printpeek-build" build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES
+      - name: Verify project-signed artifacts
+        run: python3 scripts/verify_signing.py artifacts
+      - name: Build Debug without debug dylib stubs
+        run: xcodebuild -project PrintPeek.xcodeproj -scheme PrintPeek -configuration Debug -derivedDataPath "$RUNNER_TEMP/printpeek-debug-build" build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES
+      - name: Verify Debug project-signed artifacts
+        run: python3 scripts/verify_signing.py artifacts Debug

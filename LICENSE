@@ -1,0 +1,36 @@
+PrintPeek Free Redistribution License, version 1.0
+
+Copyright (c) 2026 Tamer Afifi
+
+Permission is granted, free of charge, to anyone obtaining a copy of the
+PrintPeek software and its original documentation (the "Software") to use,
+study, copy, modify, build and redistribute the Software, in source or binary
+form, including for personal, educational and professional use, subject to
+the following conditions:
+
+1. The Software and modified versions of it must be provided without charge.
+   You may not sell, rent, sublicense for a fee, charge for access to, or
+   distribute the Software as part of a paid product, subscription or bundle.
+   You may use the Software in your own business or other paid work without
+   charge; output you create with the Software is not subject to this license.
+
+2. All redistributed copies and substantial portions must include this
+   copyright notice and license. Modified versions must be clearly marked
+   as modified, may not imply endorsement by the original author, and must
+   be distributed under these same terms.
+
+3. Third-party components retain their respective licenses and notices,
+   including ZIPFoundation's MIT license. This license does not restrict
+   rights separately granted under third-party licenses. Names, trademarks,
+   logos and separately owned artwork are not licensed by this document.
+
+4. Permission under this license terminates if you fail to comply with its
+   terms. No rights beyond those expressly granted are provided.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.

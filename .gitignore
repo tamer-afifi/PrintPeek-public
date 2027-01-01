@@ -1,0 +1,12 @@
+.build/
+.build
+DerivedData/
+PrintPeek.xcodeproj/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.p12
+*.mobileprovision
+*.3mf
+*.gcode
+*.stl
